@@ -1,0 +1,6 @@
+# Lightly Hinged site. Crawlers read robots.txt only at the host root
+# (https://nguyenvanlamm.github.io/robots.txt), which lists this site's sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://nguyenvanlamm.github.io/lightly-hinged-site/sitemap.xml

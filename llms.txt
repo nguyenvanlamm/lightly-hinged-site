@@ -1,0 +1,18 @@
+# Lightly Hinged
+
+> A stamp-album patience game for iPhone (coming soon to the App Store). Gather loose stamps from small piles into
+> pairs, trios, blocks, strips and sets, and mount each one in the album page's matching mount. Free, no ads, no
+> accounts, no tracking; plays offline.
+
+- Forty stamps: four invented issues (Heron, Tram, Pear, Comet), values 1 to 10.
+- Each mount on a page takes one set, once. Fill every mount to finish the page.
+- Tools: Soak, Lift, Loupe, Specimen.
+- Finished pages get a catalogue value and a grade: Fine, Very Fine or Superb.
+- Sixty pages in six gatherings, plus a Daily Page that is the same for everyone on a given date.
+- Optional purchases: Dealer's Envelope ($1.99), Second Dish ($2.99).
+
+## Pages
+
+- [Home](https://nguyenvanlamm.github.io/lightly-hinged-site/): what the game is and how a page goes
+- [Support](https://nguyenvanlamm.github.io/lightly-hinged-site/support.html): contact, rules, purchases, progress
+- [Privacy](https://nguyenvanlamm.github.io/lightly-hinged-site/privacy.html): nothing is collected; progress stays on the device

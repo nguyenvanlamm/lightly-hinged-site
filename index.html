@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightly Hinged: a stamp-album patience game for iPhone</title>
+<meta name="description" content="A quiet patience game played in a stamp album. Gather loose stamps into pairs, strips and sets, mount each where it belongs, and fill the page. No ads.">
+<link rel="canonical" href="https://nguyenvanlamm.github.io/lightly-hinged-site/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#4E2439">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lightly Hinged">
+<meta property="og:title" content="Lightly Hinged: a stamp-album patience game for iPhone">
+<meta property="og:description" content="A quiet patience game played in a stamp album. Gather loose stamps into pairs, strips and sets, mount each where it belongs, and fill the page. No ads.">
+<meta property="og:url" content="https://nguyenvanlamm.github.io/lightly-hinged-site/">
+<meta property="og:image" content="https://nguyenvanlamm.github.io/lightly-hinged-site/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoGame", "name": "Lightly Hinged", "url": "https://nguyenvanlamm.github.io/lightly-hinged-site/", "description": "A quiet patience game played in a stamp album. Gather loose stamps into pairs, strips and sets, mount each where it belongs, and fill the page. No ads.", "genre": ["Puzzle", "Patience"], "gamePlatform": "iOS", "operatingSystem": "iOS 15 or later", "applicationCategory": "GameApplication", "inLanguage": "en", "image": "https://nguyenvanlamm.github.io/lightly-hinged-site/assets/icon-512.png", "author": {"@type": "Person", "name": "Nguyen Van Lam"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The game is free, and so are all sixty album pages and the Daily Page. There are two optional purchases: the Dealer's Envelope (5 Specimens and 5 Loupes, $1.99) and the Second Dish (one more soak on every page, for good, $2.99). Prices are in US dollars and vary by country. Every page in the album can be finished without either."}}, {"@type": "Question", "name": "Are there ads?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no ads and no ad networks in the game."}}, {"@type": "Question", "name": "Does it work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The whole game plays without a connection. Only the two purchases need the App Store."}}, {"@type": "Question", "name": "What does it know about me?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. There is no account, no analytics and no tracking. Your album is saved on your device and nowhere else. The privacy policy says the same at more length."}}, {"@type": "Question", "name": "Which devices does it run on?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone, with iOS 15 or later. The game is in English."}}, {"@type": "Question", "name": "Is this a card game?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no cards, suits or chips. There are forty stamps of four invented issues, an album, and a dealer's blotter."}}]}]}</script>
+<style>
+@font-face{font-family:Besley;src:url(assets/besley-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Besley;src:url(assets/besley-400i.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Besley;src:url(assets/besley-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Mynerve;src:url(assets/mynerve-400.ttf) format("truetype");font-display:swap}
+
+:root{--plum:#4E2439;--blotter:#2F1322;--ink:#361529;--rule:#6B3B53;--buff:#EFE2C5;--grid:#D9CAAF;--paper:#F9F6EE;--brass:#DFB956;--brass-deep:#B0832C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:400 18px/1.55 Besley,Georgia,"Times New Roman",serif}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px 12px;z-index:2}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.leaf{background:var(--buff);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;border-radius:5px;padding:9px;box-shadow:0 2px 0 rgba(20,6,14,.5),0 14px 34px rgba(20,6,14,.45);margin:0 0 28px}
+.leaf>.in{border:3px double var(--ink);padding:40px 44px;background:rgba(239,226,197,.72)}
+.caps{font-size:14px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:30px;letter-spacing:-.01em}
+h3{font-size:21px}
+p{margin:0}
+.swell{display:block;width:72px;height:4px;margin:12px 0 22px;background:var(--ink);border-radius:50%/100%}
+.pencil{font-family:Mynerve,"Bradley Hand",cursive;color:#524F4B}
+footer{color:var(--buff);padding:8px 0 48px;font-size:16px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+@media (max-width:640px){body{font-size:17px}.leaf>.in{padding:28px 22px}h2{font-size:26px}}
+
+header.top{color:var(--buff);padding:22px 0;display:flex;align-items:center;gap:12px}
+header.top img{width:44px;height:44px;border-radius:10px}
+header.top b{font-size:20px}
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.hero h1{font-size:58px;letter-spacing:-.02em;margin-top:6px}
+.hero .lead{font-size:25px;line-height:1.3;font-weight:700;margin-bottom:14px}
+.marker{display:inline-block;margin-top:26px;background:var(--brass);color:var(--ink);font-weight:700;font-size:18px;padding:13px 40px 13px 22px;border:1.5px solid var(--ink);clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);box-shadow:inset 0 0 0 3px var(--brass),inset 0 0 0 4px var(--brass-deep)}
+.hero .pencil{display:block;margin-top:14px;font-size:19px}
+.shots{display:flex;gap:14px;justify-content:center}
+.shots img{width:48%;max-width:230px;height:auto;border-radius:22px;border:3px solid var(--blotter);box-shadow:0 10px 24px rgba(20,6,14,.4)}
+.shots img+img{margin-top:38px}
+.kinds{display:grid;grid-template-columns:repeat(2,1fr);gap:30px 44px}
+.kinds p{margin-top:6px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+ol.steps li{counter-increment:s;border-top:1px dotted var(--ink);padding-top:14px}
+ol.steps li::before{content:counter(s);font-family:Mynerve,cursive;font-size:34px;line-height:1;display:block;color:#524F4B;margin-bottom:6px}
+.daily{display:grid;grid-template-columns:230px 1fr;gap:40px;align-items:center}
+.daily img{width:100%;height:auto;border-radius:22px;border:3px solid var(--blotter)}
+dl{margin:0}dt{font-weight:700;margin-top:20px}dt:first-child{margin-top:0}dd{margin:4px 0 0}
+@media (max-width:820px){.hero .in{grid-template-columns:1fr}.hero h1{font-size:44px}.kinds,ol.steps{grid-template-columns:1fr}.daily{grid-template-columns:1fr}.daily img{max-width:230px;margin:0 auto;display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top wrap"><img src="assets/icon-512.png" width="44" height="44" alt=""><b>Lightly Hinged</b></header>
+<main id="main" class="wrap">
+
+<section class="leaf hero"><div class="in">
+  <div>
+    <p class="caps">A stamp-album patience game</p>
+    <h1>Lightly Hinged</h1>
+    <span class="swell"></span>
+    <p class="lead">Forty stamps, one album page, no hurry.</p>
+    <p>Loose stamps lie in small piles on the dealer's blotter. Gather the top ones into a pair, a strip or a set, and mount it where the page has room for it. Fill every mount and the page is done.</p>
+    <span class="marker" role="note">Coming soon to the App Store</span>
+    <span class="pencil">for iPhone · free · no ads</span>
+  </div>
+  <div class="shots">
+    <img src="assets/screen-game.webp" width="780" height="1688" alt="An album page with seven printed mounts, three already filled, above eight small piles of stamps on a plum blotter and a tray of four tools.">
+    <img src="assets/screen-graded.webp" width="780" height="1688" loading="lazy" alt="A finished album page, every mount filled, with a slip that reads Very Fine page and a pencilled catalogue value.">
+  </div>
+</div></section>
+
+<section class="leaf"><div class="in">
+  <h2>What is in the album</h2><span class="swell"></span>
+  <div class="kinds">
+    <div><h3>Every set has one place</h3><p>Each page prints its own mounts: a Pair here, a Trio there, a Strip of 4 below. A mount takes one set, once. The three sevens you mount now are three sevens you cannot use for a strip later.</p></div>
+    <div><h3>Four issues, one ink each</h3><p>Heron, Tram, Pear and Comet, in values 1 to 10. Each issue is engraved in a single ink and carries its own emblem, so you can tell them apart by shape as well as colour.</p></div>
+    <div><h3>Four instruments, used sparingly</h3><p>Soak drops one top stamp for good. Lift takes your last set off again, once per page. The Loupe shows every stamp in one pile. A Specimen stands for any one stamp.</p></div>
+    <div><h3>A value, in pencil</h3><p>A finished page gets a catalogue value: every stamp adds its number, and a soak you did not use adds 5. A higher value earns Very Fine or Superb in place of Fine.</p></div>
+  </div>
+</div></section>
+
+<section class="leaf"><div class="in">
+  <h2>How a page goes</h2><span class="swell"></span>
+  <ol class="steps">
+    <li><h3>Pick</h3><p>Tap the top stamps of the piles. Two with the same number make a Pair; numbers in a row make a Strip; one issue makes a Set.</p></li>
+    <li><h3>Mount</h3><p>A mount that fits what you hold lights up. Tap it and the stamps go onto the page.</p></li>
+    <li><h3>Fill the page</h3><p>When every mount is filled the page is graded, and the next one opens.</p></li>
+  </ol>
+</div></section>
+
+<section class="leaf"><div class="in daily">
+  <img src="assets/screen-daily.webp" width="780" height="1688" loading="lazy" alt="The Daily Page for a Saturday in January: an album page with four mounts, seven piles of stamps and a tray of two tools.">
+  <div>
+    <h2>Sixty pages, and one a day</h2><span class="swell"></span>
+    <p>The album has six gatherings of ten pages. Each gathering adds something: a new kind of mount, a longer strip, fewer stamps to spare, a seventh mount. All sixty are free.</p>
+    <p style="margin-top:14px">The Daily Page is dealt from the date, so it is the same page for everyone who opens it that day. Soak and Lift work there; the Loupe and the Specimen stay in the drawer. The result can be copied and sent to somebody.</p>
+  </div>
+</div></section>
+
+<section class="leaf"><div class="in">
+  <h2>Questions</h2><span class="swell"></span>
+  <dl>
+    <dt>What does it cost?</dt><dd>The game is free, and so are all sixty album pages and the Daily Page. There are two optional purchases: the Dealer's Envelope (5 Specimens and 5 Loupes, $1.99) and the Second Dish (one more soak on every page, for good, $2.99). Prices are in US dollars and vary by country. Every page in the album can be finished without either.</dd>
+    <dt>Are there ads?</dt><dd>No. There are no ads and no ad networks in the game.</dd>
+    <dt>Does it work offline?</dt><dd>Yes. The whole game plays without a connection. Only the two purchases need the App Store.</dd>
+    <dt>What does it know about me?</dt><dd>Nothing. There is no account, no analytics and no tracking. Your album is saved on your device and nowhere else. The <a href="privacy.html">privacy policy</a> says the same at more length.</dd>
+    <dt>Which devices does it run on?</dt><dd>iPhone, with iOS 15 or later. The game is in English.</dd>
+    <dt>Is this a card game?</dt><dd>No. There are no cards, suits or chips. There are forty stamps of four invented issues, an album, and a dealer's blotter.</dd>
+  </dl>
+  <p style="margin-top:28px"><span class="marker" role="note">Coming soon to the App Store</span></p>
+</div></section>
+
+</main>
+<footer class="wrap"><span>Lightly Hinged · an original game by Nguyen Van Lam</span><nav aria-label="Site"><a href="./">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav></footer>
+</body>
+</html>
